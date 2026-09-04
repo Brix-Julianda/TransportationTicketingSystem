@@ -1,0 +1,123 @@
+@model UserMaintenance.Models.User
+
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<div class="container mt-4">
+
+    <h2>Edit User</h2>
+
+    <hr />
+
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden"
+               asp-for="Id" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Name"
+                   class="form-label">
+                Name
+            </label>
+
+            <input asp-for="Name"
+                   class="form-control" />
+
+            <span asp-validation-for="Name"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Username"
+                   class="form-label">
+                Username
+            </label>
+
+            <input asp-for="Username"
+                   class="form-control" />
+
+            <span asp-validation-for="Username"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+    <label asp-for="Email" class="form-label">
+        Email
+    </label>
+
+    <input asp-for="Email"
+           type="email"
+           class="form-control" />
+
+    <span asp-validation-for="Email"
+          class="text-danger">
+    </span>
+</div>
+
+        <div class="mb-3">
+            <label asp-for="Password"
+                   class="form-label">
+                Password
+            </label>
+
+            <input asp-for="Password"
+                   type="password"
+                   class="form-control" />
+
+            <span asp-validation-for="Password"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Role"
+                   class="form-label">
+                Role
+            </label>
+
+            <select asp-for="Role"
+                    class="form-select">
+
+                <option value="">
+                    -- Select Role --
+                </option>
+
+                <option value="admin">
+                    Admin
+                </option>
+
+                <option value="supervisor">
+                    Supervisor
+                </option>
+
+                <option value="member">
+                    Member
+                </option>
+
+            </select>
+
+            <span asp-validation-for="Role"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary">
+            Update
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
