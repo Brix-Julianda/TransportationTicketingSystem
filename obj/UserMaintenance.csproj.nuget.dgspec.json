@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\xampp\\htdocs\\UserMaintenance\\UserMaintenance.csproj": {}
+    "C:\\xampp\\htdocs\\transportationticketingsystem\\UserMaintenance.csproj": {}
   },
   "projects": {
-    "C:\\xampp\\htdocs\\UserMaintenance\\UserMaintenance.csproj": {
+    "C:\\xampp\\htdocs\\transportationticketingsystem\\UserMaintenance.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\xampp\\htdocs\\UserMaintenance\\UserMaintenance.csproj",
+        "projectUniqueName": "C:\\xampp\\htdocs\\transportationticketingsystem\\UserMaintenance.csproj",
         "projectName": "UserMaintenance",
-        "projectPath": "C:\\xampp\\htdocs\\UserMaintenance\\UserMaintenance.csproj",
+        "projectPath": "C:\\xampp\\htdocs\\transportationticketingsystem\\UserMaintenance.csproj",
         "packagesPath": "C:\\Users\\Brix Julianda\\.nuget\\packages\\",
-        "outputPath": "C:\\xampp\\htdocs\\UserMaintenance\\obj\\",
+        "outputPath": "C:\\xampp\\htdocs\\transportationticketingsystem\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Brix Julianda\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -53,6 +53,10 @@
             "Microsoft.EntityFrameworkCore.Design": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",
               "version": "[9.0.0, )"
             },
