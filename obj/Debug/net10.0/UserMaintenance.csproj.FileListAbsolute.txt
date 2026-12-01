@@ -185,3 +185,4 @@ C:\xampp\htdocs\UserMaintenance\obj\Debug\net10.0\refint\UserMaintenance.dll
 C:\xampp\htdocs\UserMaintenance\obj\Debug\net10.0\UserMaintenance.pdb
 C:\xampp\htdocs\UserMaintenance\obj\Debug\net10.0\UserMaintenance.genruntimeconfig.cache
 C:\xampp\htdocs\UserMaintenance\obj\Debug\net10.0\ref\UserMaintenance.dll
+C:\xampp\htdocs\UserMaintenance\obj\Debug\net10.0\UserMaintenance.sourcelink.json
