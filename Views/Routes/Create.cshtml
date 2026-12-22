@@ -1,0 +1,54 @@
+@model UserMaintenance.Models.Routes
+
+@{
+  ViewData["Title"] = "Create Route";
+}
+
+<div class="container mt-4">
+  <form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+      <label asp-for="RouteName" class="form-label">Route Name</label>
+      <input asp-for="RouteName" class="form-control" />
+      <span asp-validation-for="RouteName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Route </label>
+        <select name="Route" class="form-select" asp-items="ViewBag.RouteList">
+          <option value="">-- Select Route --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+    <label asp-for="RouteDate" class="form-label">Route Date</label>
+    <input asp-for="RouteDate" type="date" class="form-control" />
+    <span asp-validation-for="RouteDate" class="text-danger"></span>
+</div>
+
+    <div class="mb-3">
+      <label asp-for="Driver" class="form-label">Driver</label>
+      <select name="Driver" class="form-select" asp-items="ViewBag.Drivers">
+          <option value="">-- Select Driver --</option>
+        </select>
+      <span asp-validation-for="Driver" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+      <label asp-for="BoardingTime" class="form-label">Boarding Time</label>
+      <input asp-for="BoardingTime" type="time" class="form-control" />
+      <span asp-validation-for="BoardingTime" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+      <label asp-for="DepartureTime" class="form-label">Departure Time</label>
+      <input asp-for="DepartureTime" type="time" class="form-control" />
+      <span asp-validation-for="DepartureTime" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+      <input type="submit" value="Create" class="btn btn-primary" />
+    </div>
+  </form>
+</div>

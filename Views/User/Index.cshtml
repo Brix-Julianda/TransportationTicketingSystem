@@ -10,12 +10,12 @@
         <h2>User Maintenance</h2>
 
        @if (User.IsInRole("admin"))
-{
-    <a asp-action="Create"
-       class="btn btn-primary">
-        Create User
-    </a>
-}
+        {
+            <a asp-action="Create"
+            class="btn btn-primary">
+                Create User
+            </a>
+        }
     </div>
 
     <table class="table table-bordered table-hover">

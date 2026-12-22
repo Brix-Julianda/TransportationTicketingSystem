@@ -4,11 +4,15 @@ using UserMaintenance.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using UserMaintenance.Models;
+using UserMaintenance.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Add the route status monitor service
+builder.Services.AddHostedService<RouteStatusMonitor>();
 
 // Use Microsoft SQL Server
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

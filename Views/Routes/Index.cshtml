@@ -1,0 +1,102 @@
+﻿@model IEnumerable<UserMaintenance.Models.Routes>
+
+@{
+    ViewData["Title"] = "Bus Routes";
+}
+    <h1>@ViewData["Title"]</h1>
+
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        @if(User.IsInRole("admin") || User.IsInRole("supervisor"))
+        {
+            <a asp-action="Create" class="btn btn-primary">
+                Create Route
+            </a>
+        }
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Route Name</th>
+                <th>Route</th>
+                <th>Route Date</th>
+                <th>Driver</th>
+                <th>Boarding Time</th>
+                <th>Departure Time</th>
+                <th>Route Status</th>
+                <th width="220">Actions</th>
+            </tr>
+        </thead>
+       <tbody>
+    @if (Model == null || !Model.Any())
+    {
+        <tr>
+            <td colspan="7" class="text-center">
+                No available bus routes.
+            </td>
+        </tr>
+    }
+    else
+    {
+        @foreach (var route in Model)
+        {
+            <tr>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@route.Id">
+                        @route.Id
+                    </a>
+                </td>
+                <td>@route.RouteName</td>
+                <td>
+                    @{
+                        var routeNames = ViewBag.RouteNames as Dictionary<string, string>;
+                        var routeCode = route.Route.ToString();
+                    }
+
+                    @(routeNames != null && routeNames.TryGetValue(routeCode, out var routeName)
+                        ? routeName
+                        : "Unknown Route")
+                </td>
+                <td>@route.RouteDate.ToString("MMMM dd, yyyy")</td>
+                <td>@route.Driver</td>
+                <td>@route.BoardingTime</td>
+                <td>@route.DepartureTime</td>
+                <td>
+                    @if (route.RouteStatus == "Available")
+                    {
+                        <span class="badge bg-success">Available</span>
+                    }
+                    else if (route.RouteStatus == "Boarding")
+                    {
+                        <span class="badge bg-warning text-dark">Boarding</span>
+                    }
+                    else if (route.RouteStatus == "Departed")
+                    {
+                        <span class="badge bg-secondary">Departed</span>
+                    }
+                </td>
+                <td>
+                    @if (User.IsInRole("admin") || User.IsInRole("supervisor"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@route.Id"
+                           class="btn btn-sm btn-outline-primary">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete" asp-route-id="@route.Id"
+                           class="btn btn-sm btn-outline-danger">
+                            Delete
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    }
+</tbody>
+
+    </table>
+
+

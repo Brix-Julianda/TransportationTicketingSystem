@@ -15,7 +15,7 @@ public class HomeController : Controller
 
     public IActionResult Routes()
     {
-        return View();
+        return View("~/Views/BusRoutes/Routes.cshtml");
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

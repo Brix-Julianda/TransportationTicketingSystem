@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\xampp\\htdocs\\transportationticketingsystem\\UserMaintenance.csproj": {}
+    "C:\\xampp\\htdocs\\TransportationTicketingSystem\\UserMaintenance.csproj": {}
   },
   "projects": {
-    "C:\\xampp\\htdocs\\transportationticketingsystem\\UserMaintenance.csproj": {
+    "C:\\xampp\\htdocs\\TransportationTicketingSystem\\UserMaintenance.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\xampp\\htdocs\\transportationticketingsystem\\UserMaintenance.csproj",
+        "projectUniqueName": "C:\\xampp\\htdocs\\TransportationTicketingSystem\\UserMaintenance.csproj",
         "projectName": "UserMaintenance",
-        "projectPath": "C:\\xampp\\htdocs\\transportationticketingsystem\\UserMaintenance.csproj",
+        "projectPath": "C:\\xampp\\htdocs\\TransportationTicketingSystem\\UserMaintenance.csproj",
         "packagesPath": "C:\\Users\\Brix Julianda\\.nuget\\packages\\",
-        "outputPath": "C:\\xampp\\htdocs\\transportationticketingsystem\\obj\\",
+        "outputPath": "C:\\xampp\\htdocs\\TransportationTicketingSystem\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Brix Julianda\\AppData\\Roaming\\NuGet\\NuGet.Config"

@@ -1,0 +1,34 @@
+@model UserMaintenance.Models.Drivers
+
+@{
+  ViewData["Title"] = "Edit Route";
+}
+
+<div class="container mt-4">
+  <form asp-action="Edit" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+      <label asp-for="DriverName" class="form-label">Driver Name</label>
+      <input asp-for="DriverName" class="form-control" />
+      <span asp-validation-for="DriverName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+      <label asp-for="VehicleModel" class="form-label">Vehicle Model</label>
+      <input asp-for="VehicleModel" class="form-control" />
+      <span asp-validation-for="VehicleModel" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+      <label asp-for="PlateNumber" class="form-label">Plate Number</label>
+      <input asp-for="PlateNumber" class="form-control" />
+      <span asp-validation-for="PlateNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+      <input type="submit" value="Save Changes" class="btn btn-primary" />
+    </div>
+  </form>
+  </div>
+</div>

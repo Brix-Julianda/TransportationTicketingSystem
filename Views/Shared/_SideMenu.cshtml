@@ -1,0 +1,97 @@
+
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<aside class="sidebar">
+
+    <!-- BRAND -->
+    <div class="sidebar-brand">
+        <h4>Transportation</h4>
+        <small>Ticketing System</small>
+    </div>
+
+    <!-- USER INFORMATION -->
+    <div class="sidebar-user">
+
+        <div class="fw-bold">
+            @User.Identity?.Name
+        </div>
+
+        <span class="badge bg-secondary mt-1">
+            @User.FindFirst(
+                System.Security.Claims.ClaimTypes.Role)?.Value
+        </span>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="sidebar-nav">
+
+        <small class="sidebar-heading">MAIN MENU</small>
+
+        <!-- DASHBOARD -->
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="sidebar-link @(currentController == "Home" ? "active" : "")">
+
+            Dashboard
+
+        </a>
+
+        <!-- ROUTES -->
+        <a asp-controller="Routes"
+           asp-action="Index"
+           class="sidebar-link @(currentController == "Routes" ? "active" : "")">
+
+            Bus Routes
+
+        </a>
+
+        <!-- DRIVERS -->
+        <a asp-controller="Drivers"
+           asp-action="Index"
+           class="sidebar-link @(currentController == "Drivers" ? "active" : "")">
+
+            Drivers
+
+        </a>
+
+        <!-- ADMINISTRATOR MENU -->
+        @if (User.IsInRole("admin"))
+        {
+            <small class="sidebar-heading">ADMINISTRATION</small>
+
+            <a asp-controller="User"
+               asp-action="Index"
+               class="sidebar-link @(currentController == "User" && currentAction != "Login" ? "active" : "")">
+
+                User Management
+
+            </a>
+        }
+
+    </nav>
+
+    <!-- LOGOUT -->
+    <div class="sidebar-footer">
+
+        <form asp-controller="User"
+              asp-action="Logout"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit"
+                    class="btn btn-outline-danger w-100">
+
+                Logout
+
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>

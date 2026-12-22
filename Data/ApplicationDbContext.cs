@@ -12,5 +12,8 @@ namespace UserMaintenance.Data
         }
 
         public DbSet<User> Users { get; set; }
+        public DbSet<Routes> Routes { get; set; }
+        public DbSet<RouteList> RouteList { get; set; }
+        public DbSet<Drivers> Drivers { get; set; }
     }
 }

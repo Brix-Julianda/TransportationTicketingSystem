@@ -8,8 +8,14 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow:
+    0 0 0 0.1rem white,
+    0 0 0 0.25rem #258cfb;
 }
 
 html {
@@ -21,11 +27,188 @@ body {
   margin-bottom: 60px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  background-color: #013353;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand {
+  padding: 25px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-brand h4 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.sidebar-brand small {
+  color: #b8cbd8;
+}
+
+.sidebar-user {
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-nav {
+  padding: 15px 10px;
+  flex-grow: 1;
+}
+
+.sidebar-heading {
+  display: block;
+  color: #9fb5c5;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 15px 10px 8px;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 12px 15px;
+  margin-bottom: 5px;
+  color: #d8e8ff;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.sidebar-link:hover {
+  background-color: #164c6b;
+  color: white;
+}
+
+.sidebar-link.active {
+  background-color: #008080;
+  color: white;
+  font-weight: 600;
+}
+
+/* =========================================
+   SIDEBAR FOOTER
+========================================= */
+
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-wrapper {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f7fa;
+}
+
+/* =========================================
+   TOP NAVIGATION
+========================================= */
+
+.top-header {
+  min-height: 65px;
+  background-color: white;
+  border-bottom: 1px solid #dee2e6;
+  padding: 15px 25px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* =========================================
+   PAGE CONTENT
+========================================= */
+
+.main-content {
+  flex: 1;
+  padding: 25px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.main-footer {
+  padding: 15px 25px;
+  background-color: white;
+  border-top: 1px solid #dee2e6;
+  color: #6c757d;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 100%;
+    min-height: auto;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .sidebar-heading {
+    width: 100%;
+  }
+
+  .sidebar-link {
+    margin-bottom: 0;
+  }
+
+  .sidebar-footer {
+    border-top: none;
+  }
+
+  .top-header {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .main-content {
+    padding: 15px;
+  }
 }
